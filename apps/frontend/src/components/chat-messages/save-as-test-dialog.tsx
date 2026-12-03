@@ -30,8 +30,7 @@ export function SaveAsTestDialog({ draft, open, onOpenChange, mode = 'from-chat'
 					</DialogTitle>
 					<DialogDescription>
 						The test asks the question and checks the agent gets the same data as the reference SQL.
-						Saving writes a test file to your context and may publish it to a managed GitHub repository. Review the
-						details before saving.
+						Review before saving: the test may be published to your managed GitHub repository.
 					</DialogDescription>
 				</DialogHeader>
 				{open && <SaveAsTestForm draft={draft} onClose={() => onOpenChange(false)} />}
