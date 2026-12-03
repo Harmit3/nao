@@ -18,7 +18,7 @@ export function OrgSsoSettings() {
 	const isConnected = !!sso.data.issuer;
 	return (
 		<SettingsCard
-			title='Single sign-on (Okta)'
+			title='Single sign-on (OIDC)'
 			description='Members with one of these email domains sign in through your identity provider and join this organization.'
 			action={
 				<Badge variant={isConnected ? 'success' : 'outline'}>
@@ -34,7 +34,7 @@ export function OrgSsoSettings() {
 						</Badge>
 					))}
 				</div>
-				<CopyableUrl label='Sign-in redirect URI to add to your Okta app' url={sso.data.redirectUri} />
+				<CopyableUrl label='Sign-in redirect URI to add to your identity provider' url={sso.data.redirectUri} />
 				{!sso.data.ssoLicensed && (
 					<p className='text-sm text-muted-foreground'>
 						Sign-in through your identity provider starts once your license includes SSO.
@@ -89,7 +89,11 @@ function OrgSsoForm({
 			}}
 		>
 			<TextField form={form} name='issuer' label='Issuer URL' placeholder='https://acme.okta.com' required />
-			<TextField form={form} name='clientId' label='Client ID' placeholder='0oa1b2c3d4e5f6g7h8i9' required />
+			<p className='text-xs text-muted-foreground'>
+				For Microsoft Entra ID, use https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0 and register the
+				redirect URI shown above as a Web redirect URI in your application.
+			</p>
+			<TextField form={form} name='clientId' label='Client ID' placeholder='Application client ID' required />
 			<PasswordField
 				form={form}
 				name='clientSecret'
