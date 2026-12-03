@@ -30,7 +30,7 @@ export function SaveAsTestDialog({ draft, open, onOpenChange, mode = 'from-chat'
 					</DialogTitle>
 					<DialogDescription>
 						The test asks the question and checks the agent gets the same data as the reference SQL.
-						It is created as a change of your context, to commit or review like any other.
+						Saving writes a test file to your context and may publish it to a managed GitHub repository. Review the details before saving.
 					</DialogDescription>
 				</DialogHeader>
 				{open && <SaveAsTestForm draft={draft} onClose={() => onOpenChange(false)} />}
@@ -104,7 +104,7 @@ function SavedTest({ path, onClose }: { path: string; onClose: () => void }) {
 				Test saved to <span className='font-mono'>{path}</span>
 			</p>
 			<p className='text-sm text-muted-foreground'>
-				Run it from the file, then commit it to add it to the production tests.
+				Open the file to run the test and check whether any context changes still need to be committed.
 			</p>
 			<div className='flex justify-end gap-2'>
 				<Button variant='ghost' size='sm' onClick={onClose}>
