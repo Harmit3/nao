@@ -114,6 +114,36 @@ describe('organization SSO configured by an organization admin', () => {
 		expect(await readMemberTokens()).toEqual({ accessToken: null, refreshToken: null });
 	});
 
+	it('stores the tenant-specific Microsoft Entra discovery endpoints for Cloud SSO', async () => {
+		await activateOrganizationSso(ORG_ID, ['acme.com']);
+		const tenant = '11111111-1111-4111-8111-111111111111';
+		const authority = `https://login.microsoftonline.com/${tenant}`;
+		const issuer = `${authority}/v2.0`;
+		const discovered = {
+			issuer,
+			discoveryEndpoint: `${issuer}/.well-known/openid-configuration`,
+			authorizationEndpoint: `${authority}/oauth2/v2.0/authorize`,
+			tokenEndpoint: `${authority}/oauth2/v2.0/token`,
+			jwksEndpoint: `${authority}/discovery/v2.0/keys`,
+			userInfoEndpoint: 'https://graph.microsoft.com/oidc/userinfo',
+			tokenEndpointAuthentication: 'client_secret_post',
+		};
+		mocks.discoverOIDCConfig.mockResolvedValue(discovered);
+
+		const configured = await configureOrganizationSso(ORG_ID, {
+			issuer,
+			clientId: 'entra-client',
+			clientSecret: 'entra-secret',
+			additionalScopes: [],
+		});
+
+		expect(configured).toMatchObject({ issuer, clientId: 'entra-client', hasClientSecret: true });
+		expect(configured.redirectUri).toMatch(/\/api\/auth\/sso\/callback\/sso-acme$/);
+		expect(JSON.stringify(configured)).not.toContain('entra-secret');
+		const provider = await ssoProviderQueries.getSsoProviderByOrganizationId(ORG_ID);
+		expect(JSON.parse(provider?.oidcConfig ?? '{}')).toMatchObject({ ...discovered, pkce: true });
+	});
+
 	it('requests the additional scopes on top of the sign-in ones', async () => {
 		await activateOrganizationSso(ORG_ID, ['acme.com']);
 

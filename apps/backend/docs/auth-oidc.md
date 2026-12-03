@@ -115,6 +115,21 @@ OIDC_CLIENT_ID=your-client-id
 OIDC_CLIENT_SECRET=your-client-secret
 ```
 
+### Microsoft Entra ID on nao Cloud
+
+The Cloud organization SSO form uses OIDC discovery rather than the self-hosted `AZURE_AD_*` environment variables. To configure a tenant for testing:
+
+1. Ask nao to activate SSO for your organization's verified email domains and ensure your license includes SSO.
+2. In the Microsoft Entra admin center, register a Web application for accounts in your own tenant.
+3. In nao's organization settings, copy the sign-in redirect URI (the `/api/auth/sso/callback/<provider-id>` URL shown in the form) into the application's Web redirect URIs. Do not use the self-hosted callback path.
+4. Copy the Application (client) ID, Directory (tenant) ID and a client secret value from the Entra registration.
+5. In nao's organization SSO settings, enter issuer `https://login.microsoftonline.com/<tenant-id>/v2.0`, the application client ID and secret. Keep the default OpenID scopes for basic sign-in. Add `offline_access` only when refresh tokens are needed.
+6. Save and verify sign-in with an assigned user in a verified organization domain before migrating other members.
+
+Use a tenant-specific issuer, not `common` or `organizations`. When switching from an existing provider, enter the new application's secret; existing provider tokens are cleared on an application change. Cloud OIDC configuration is separate from self-hosted Microsoft group mapping and warehouse-token configuration; these instructions do not establish parity for those features.
+
+See Microsoft's [OIDC protocol documentation](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc) and [redirect URI setup](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-redirect-uri).
+
 ## Domain Allowlist
 
 Use `OIDC_AUTH_DOMAINS` to restrict which email domains can sign in. Comma-separated, case-insensitive:
@@ -256,7 +271,7 @@ The OIDC access token must be one Snowflake accepts, so sign-in and Snowflake ha
 
     Allow the **Refresh Token** grant type on the Okta app.
 
-    On nao Cloud, an organization admin does this in **Settings → Organization → Single sign-on (Okta)** instead: set **Issuer URL** to `https://acme.okta.com/oauth2/<authorization-server-id>` and **Additional scopes** to `offline_access session:role-any`. Members then sign in again so nao stores a token with those scopes.
+    On nao Cloud, an organization admin does this in **Settings → Organization → Single sign-on (OIDC)** instead: set **Issuer URL** to `https://acme.okta.com/oauth2/<authorization-server-id>` and **Additional scopes** to `offline_access session:role-any`. Members then sign in again so nao stores a token with those scopes.
 
 3. **Create the security integration in Snowflake**, as an `ACCOUNTADMIN`:
 
