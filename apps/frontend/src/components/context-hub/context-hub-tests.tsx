@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import type { TestDefinition } from '@/components/settings/test-run-types';
 import type { TestFilters } from '@/components/settings/test-suite-filter-menu';
+import { ContextHubNewTest } from '@/components/context-hub/context-hub-new-test';
 import { ContextHubSectionIcon } from '@/components/context-hub/context-hub-section-icon';
 import { SqlCode } from '@/components/settings/test-attempt-sql';
 import { RunQueueStatus } from '@/components/settings/test-run-queue';
@@ -86,6 +87,7 @@ export function ContextHubTestSuite({
 					actions={
 						<>
 							<RunQueueStatus queue={runQueue} />
+							{selectedRunId === null && <ContextHubNewTest />}
 							<SuiteRunActions
 								settings={runSettings}
 								draft={draft}

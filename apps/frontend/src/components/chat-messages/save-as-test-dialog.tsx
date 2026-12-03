@@ -15,20 +15,21 @@ import { trpc } from '@/main';
 interface SaveAsTestDialogProps {
 	draft: TestDraft;
 	open: boolean;
+	mode?: 'create' | 'from-chat';
 	onOpenChange: (open: boolean) => void;
 }
 
-export function SaveAsTestDialog({ draft, open, onOpenChange }: SaveAsTestDialogProps) {
+export function SaveAsTestDialog({ draft, open, onOpenChange, mode = 'from-chat' }: SaveAsTestDialogProps) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent showCloseButton className='sm:max-w-2xl'>
 				<DialogHeader>
 					<DialogTitle className='flex items-center gap-2'>
 						<FlaskConical className='size-4' />
-						Save as test
+						{mode === 'create' ? 'Create test' : 'Save as test'}
 					</DialogTitle>
 					<DialogDescription>
-						The test asks the question again and checks the agent gets the same data as the reference SQL.
+						The test asks the question and checks the agent gets the same data as the reference SQL.
 						It is created as a change of your context, to commit or review like any other.
 					</DialogDescription>
 				</DialogHeader>
