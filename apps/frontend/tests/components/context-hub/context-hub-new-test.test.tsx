@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,8 +20,15 @@ vi.mock('@/hooks/use-upstream-test-source', () => ({
 }));
 
 vi.mock('@/components/chat-messages/save-as-test-dialog', () => ({
-	SaveAsTestDialog: ({ draft, open, mode }: { draft: { name: string; prompt: string; sql: string }; open: boolean; mode: string }) =>
-		open ? <div role='dialog'>{JSON.stringify({ draft, mode })}</div> : null,
+	SaveAsTestDialog: ({
+		draft,
+		open,
+		mode,
+	}: {
+		draft: { name: string; prompt: string; sql: string };
+		open: boolean;
+		mode: string;
+	}) => (open ? <div role='dialog'>{JSON.stringify({ draft, mode })}</div> : null),
 }));
 
 describe('ContextHubNewTest', () => {

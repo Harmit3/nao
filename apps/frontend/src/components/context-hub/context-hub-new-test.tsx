@@ -19,7 +19,13 @@ export function ContextHubNewTest() {
 
 	return (
 		<>
-			<Button type='button' size='sm' variant='outline' className='h-7 gap-1.5 text-xs' onClick={() => setOpen(true)}>
+			<Button
+				type='button'
+				size='sm'
+				variant='outline'
+				className='h-7 gap-1.5 text-xs'
+				onClick={() => setOpen(true)}
+			>
 				<Plus className='size-3.5' />
 				New test
 			</Button>
