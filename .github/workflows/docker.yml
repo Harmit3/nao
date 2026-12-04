@@ -25,6 +25,8 @@ env:
 
 jobs:
     build:
+        # Production publishing and deployment are only available in the upstream repository.
+        if: github.repository == 'getnao/nao'
         name: Build ${{ matrix.platform }}
         runs-on: ${{ matrix.runner }}
         strategy:
